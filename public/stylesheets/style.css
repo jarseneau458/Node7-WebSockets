@@ -6,3 +6,32 @@ body {
 a {
   color: #00B7FF;
 }
+
+body {
+  padding: 50px;
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+a {
+  color: #00B7FF;
+}
+#message {
+  color: red;
+}
+nav ul li {
+  display: inline;
+  list-style-type: none;
+}
+.menu {text-align: right;}
+
+
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+}
