@@ -1,18 +1,23 @@
 <html>
 <head>
-  <title>Express</title>
+  <title>Chatroom</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" >
-
 </head>
 <body>
-  <nav class="menu">
-		<ul>
-      <li><a href="/users/login">Log in</a> | </li>
-			<li><a href="/users/signup">Sign up</a></li>
-		</ul>
-	</nav>
-  <h1>Express</h1>
-  <p>Welcome to Express</p>
+  <h1>Welcome to the chatroom</h1>
+  <h2>Current Topic is...</h2>
+  
+  
+  <form id="theForm">
+      <input type="text" id="user" placeholder="Enter your name"><br>
+      <input type="text" id="blah" placeholder="Say something" style="display: none;">
+      <input type="submit" value="Send chat">
+  </form>
+
+   <a href="/users/home" class="btn">Back to Homepage</a>
+
+
+  <ul id="list"></ul>
+  <script src="/javascripts/chat.js"></script>
 </body>
 </html>

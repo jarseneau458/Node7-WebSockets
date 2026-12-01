@@ -30,7 +30,7 @@ router.get('/logout', function(req, res, next){
       console.log("unable to logout:", err);
       return next(err);
     }
-  });   //passport provide it
+  });   
   res.redirect('/'); // Successful. redirect to localhost:3000/
 });
 
@@ -44,17 +44,22 @@ function loggedIn(req, res, next) {
   }
 }
 
-router.get('/profile',loggedIn, function(req, res){
+router.get('/home',loggedIn, function(req, res){
   // req.user: passport middleware adds "user" object to HTTP req object
-  res.sendFile(path.join(__dirname,'..', 'public','profile.html'));
+    
+  if (req.user.isadmin === 'admin') {
+    return res.sendFile(path.join(__dirname,'..', 'public','homeadmin.html'));
+  }
+  res.sendFile(path.join(__dirname,'..', 'public','homepage.html'));
 });
+
 
 function notLoggedIn(req, res, next) {
   if (!req.user) {
     next();
   } else {
     let prefer = req.user.prefer;
-    res.redirect('/users/profile?name='+prefer);
+    res.redirect('/users/home');
   }
 }
 
@@ -73,7 +78,7 @@ router.post('/login',
   function(req, res, next) {
     let prefer = req.user.prefer;
     console.log("preferred Name: ", prefer);
-    res.redirect('/users/profile?name=' + prefer);
+    res.redirect('/users/home');
 });
 
 
@@ -81,6 +86,9 @@ router.get('/signup',function(req, res) {
   // If logged in, go to profile page
   if(req.user) {
     let prefer = req.user.prefer;
+    if (prefer === undefined ) {
+      prefer = req.user.fullname;
+    }
     return res.redirect('/users/profile?name='+prefer);
   }
   res.sendFile(path.join(__dirname,'..', 'public','signup.html'));
@@ -116,6 +124,16 @@ router.post('/signup', function(req, res, next) {
     }
   });
 });
-// new stuff ends here
+
+router.get('/chatroom', function(req, res, next) {
+  res.sendFile(path.join(__dirname,'..', 'public','chatroom.html'));
+});
+
+
+router.get('/port', function(req, res, next) {
+  console.log(process.env.PORT || 3000);
+  res.json({port: process.env.PORT || 3000});
+});
+
 
 module.exports = router;
