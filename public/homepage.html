@@ -1,32 +1,106 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chatroom Categories</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body>
-   <nav class="menu">
-		<ul>
-			<li><a href="/">Back to Home</a> | </li>
-			<li><a href="logout">Log out</a></li>
-		</ul>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span> Name Placeholder</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+         <li><a href="profile">Profile</a></li>
+        <li><a href="logout">Log out</a></li>
+       
+      </ul>
+    </div>
   </nav>
 
-   <h1>Chat</h1>
-  <h2>Welcome Admin</h2>
-  <h3>Categories</h3>
+  <main class="container">
+  
+    <section class="live-topic-banner">
+      <div>
+        <span class="live-indicator"><span class="live-pulse"></span> Current Topic</span>
+        <h2 id="currentTopicDisplay">Sports</h2>
+       
+      </div>
+      <a href="/users/chatroom" class="btn btn-primary">Join Current Chatroom</a>
+    </section>
 
-  <div class="categories">
-   <ul>
-    <li>Sports</li>
-    <li>Music</li>
-    <li>Cars</li>
-   </ul>
+    <!-- Next Topic Voting Poll -->
+    <section class="poll-section">
+      <div class="poll-header">
+        <div>
+          <h3>Vote for the Next Topic</h3>
+          <p style="color: var(--text-secondary); font-size: 0.925rem;">
+            Pick which category should go live next.
+          </p>
+        </div>
+        <span class="poll-total" id="totalVotesLabel">0 total votes</span>
+      </div>
 
-   <a href="/users/chatroom" class="btn">Join Chatroom</a>
+      <form id="voteForm" method="post" action="/users/vote">
+        <ul class="category-grid">
+          <li class="category-card active" onclick="selectCategory(this, 'Sports')">
+           
+            <span class="category-icon">⚽</span>
+            <span class="category-title">Sports</span>
+           
+            <div class="vote-meter">
+              <div class="vote-stats">
+                <span id="count-Sports">0 votes</span>
+                <span id="pct-Sports">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="bar-Sports" style="width: 0%;"></div>
+              </div>
+            </div>
+          </li>
 
-  </div>
+          <li class="category-card" onclick="selectCategory(this, 'Music')">
+           
+            <span class="category-icon">🎵</span>
+            <span class="category-title">Music</span>
+           
+            <div class="vote-meter">
+              <div class="vote-stats">
+                <span id="count-Music">0 votes</span>
+                <span id="pct-Music">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="bar-Music" style="width: 0%;"></div>
+              </div>
+            </div>
+          </li>
 
- 
+          <li class="category-card" onclick="selectCategory(this, 'Cars')">
+        
+            <span class="category-icon">🏎️</span>
+            <span class="category-title">Cars</span>
+           
+            <div class="vote-meter">
+              <div class="vote-stats">
+                <span id="count-Cars">0 votes</span>
+                <span id="pct-Cars">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="bar-Cars" style="width: 0%;"></div>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="action-bar" style="align-items: center;">
+          <button type="submit" class="btn btn-primary" id="voteBtn">Vote</button>
+          <span class="vote-feedback" id="voteFeedback"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
   
 </body>
 </html>

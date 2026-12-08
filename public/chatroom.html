@@ -1,23 +1,41 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chatroom</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body>
-  <h1>Welcome to the chatroom</h1>
-  <h2>Current Topic is...</h2>
-  
-  
-  <form id="theForm">
-      <input type="text" id="user" placeholder="Enter your name"><br>
-      <input type="text" id="blah" placeholder="Say something" style="display: none;">
-      <input type="submit" value="Send chat">
-  </form>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span> Name Placeholder</a>
+      <ul class="nav-links">
+        <li><a href="/users/home">Back to Homepage</a></li>
+      </ul>
+    </div>
+  </nav>
 
-   <a href="/users/home" class="btn">Back to Homepage</a>
+  <main class="chat-shell">
+    <div class="chat-window">
+      <header class="chat-header">
+        <div>
+          <h1>Welcome to the chatroom</h1>
+          <h2 class="chat-topic">Current Topic is...</h2>
+        </div>
+        <a href="/users/home" class="btn btn-secondary">Leave Room</a>
+      </header>
 
+      <ul id="list"></ul>
 
-  <ul id="list"></ul>
+      <form id="theForm" class="chat-composer">
+        <input type="text" id="user" placeholder="Enter your name">
+        <input type="text" id="blah" placeholder="Say something" style="display: none;">
+        <input type="submit" class="btn btn-primary" value="Send chat">
+      </form>
+    </div>
+  </main>
+
   <script src="/javascripts/chat.js"></script>
 </body>
 </html>

@@ -129,6 +129,17 @@ router.get('/chatroom', function(req, res, next) {
   res.sendFile(path.join(__dirname,'..', 'public','chatroom.html'));
 });
 
+router.get('/profile', function(req, res, next) {
+  if(req.user) {
+    let prefer = req.user.prefer;
+    if (prefer === undefined ) {
+      prefer = req.user.fullname;
+    }
+    return res.sendFile(path.join(__dirname,'..', 'public','profile.html'));
+  }
+  res.redirect('/users/login?message=Please+login+first');
+});
+
 
 router.get('/port', function(req, res, next) {
   console.log(process.env.PORT || 3000);

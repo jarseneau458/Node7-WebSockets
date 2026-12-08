@@ -1,55 +1,76 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>Express</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
-  <link rel='stylesheet' href='/stylesheets/login.css' />
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" >
 
   <script type="importmap">
-      {
-        "imports": {
-          "react": "https://esm.sh/react@19?dev",
-          "react-dom": "https://esm.sh/react-dom@19?dev",
-          "react-dom/client": "https://esm.sh/react-dom@19/client?dev"
-        }
+    {
+      "imports": {
+        "react": "https://esm.sh/react@19?dev",
+        "react-dom": "https://esm.sh/react-dom@19?dev",
+        "react-dom/client": "https://esm.sh/react-dom@19/client?dev"
       }
+    }
   </script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin="anonymous"></script>
-
-  <script src="/javascripts/showPassword.js" ></script>
-
+  <script src="/javascripts/showPassword.js"></script>
 </head>
 <body>
-  <nav class="menu">
-    <ul><a href="/">Back to Home</a></ul>
-	</nav>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span>Name Placeholder</a>
+      <ul class="nav-links">
+        <li><a href="/">Back to Home</a></li>
+      </ul>
+    </div>
+  </nav>
 
-  <main class="text-center">
-    <form class="form-signin" method="post" action="signup">
-      <div id="message">
-        <!-- This element's contents will be replaced with your component. -->
-      </div>
-      <h1 class="h3 mb-3 font-weight-normal">Create a new account</h1>
-      <input class="form-control" type="text" name="fullname" placeholder="Full Name" required autofocus>
-      <input class="form-control" type="text" name="prefer" placeholder="Preferred Name" required>
-      <input class="form-control" type="text" name="username" placeholder="User name or email address" required>
-      <input class="form-control" type="password" name="password" id="password" placeholder="Password" required>
+  <main class="center-wrapper">
+    <div class="card auth-card">
+      <form class="form-signin" method="post" action="signup">
+        <div id="message"></div>
 
-      <div class="checkbox mb-3">
-        <label><input type="checkbox" onclick="showPassword()"> Show password</label>
-      </div>
-      <button class="btn btn-lg btn-primary btn-block" type="submit">Sign up</button>
+        <div class="auth-header">
+          <h1>Create a new account</h1>
+          <p>Set up your profile to join the conversation</p>
+        </div>
 
-      <div style="margin-top:15px ;border-top: 1px solid 888; padding-top:15px" >
-        Already have an account? <a href="login" >Sign In Here</a>
-      </div>
+        <div class="form-group">
+          <label class="form-label" for="fullname">Full Name</label>
+          <input class="form-control" id="fullname" type="text" name="fullname" placeholder="Jane Doe" required autofocus>
+        </div>
 
-    </form>
-    </main>
+        <div class="form-group">
+          <label class="form-label" for="prefer">Preferred Name</label>
+          <input class="form-control" id="prefer" type="text" name="prefer" placeholder="Jane" required>
+        </div>
 
-  <!-- Load our React component. -->
+        <div class="form-group">
+          <label class="form-label" for="username">Username or Email</label>
+          <input class="form-control" id="username" type="text" name="username" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" type="password" name="password" id="password" placeholder="Create a password" required>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" onclick="showPassword()"> Show password
+        </label>
+
+        <button class="btn btn-primary btn-block" type="submit">Sign up</button>
+
+        <div class="auth-footer">
+          Already have an account? <a href="login">Sign In Here</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
   <script src="/javascripts/signup.js" type="text/babel" data-type="module"></script>
-
 </body>
 </html>
